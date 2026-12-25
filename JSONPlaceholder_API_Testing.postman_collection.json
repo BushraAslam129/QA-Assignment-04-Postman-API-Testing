@@ -1,0 +1,393 @@
+{
+  "info": {
+    "_postman_id": "20d3b19a-8661-4f77-bcea-d9d3d96fae6e",
+    "name": "JSONPlaceholder | Posts API",
+    "description": "Run all six requests once with No Environment. JSONPlaceholder simulates writes independently.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Read posts",
+      "item": [
+        {
+          "name": "Retrieve ALL Posts",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  "// 1. Validate status code\npm.test(\"Status code is 200\", function () {\n    pm.response.to.have.status(200);\n});\n\n// 2. Validate response time\npm.test(\"Response time is below 2000ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(2000);\n});\n\n// 3. Validate response structure\npm.test(\"Response is an array\", function () {\n    pm.expect(pm.response.json()).to.be.an(\"array\");\n});\n\n// 4. Validate total posts\npm.test(\"Total posts are 100\", function () {\n    pm.expect(pm.response.json()).to.have.lengthOf(100);\n});\n\n// 5. Validate ID\npm.test(\"Verify ID field\", function () {\n    pm.response.json().forEach(post => {\n        pm.expect(post.id).to.be.a(\"number\");\n    });\n});\n\n// 6. Validate userId\npm.test(\"Verify userId field\", function () {\n    pm.response.json().forEach(post => {\n        pm.expect(post.userId).to.be.a(\"number\");\n    });\n});\n\n// 7. Validate title\npm.test(\"Verify title field\", function () {\n    pm.response.json().forEach(post => {\n        pm.expect(post.title).to.be.a(\"string\").and.not.empty;\n    });\n});\n\n// 8. Validate body\npm.test(\"Verify body field\", function () {\n    pm.response.json().forEach(post => {\n        pm.expect(post.body).to.be.a(\"string\").and.not.empty;\n    });\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://jsonplaceholder.typicode.com/posts",
+              "protocol": "https",
+              "host": [
+                "jsonplaceholder",
+                "typicode",
+                "com"
+              ],
+              "path": [
+                "posts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Retrieve Single Post",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\n    pm.response.to.have.status(200);\n});\n\npm.test(\"Response time is below 2000ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(2000);\n});\n\npm.test(\"Response is an object\", function () {\n    pm.expect(pm.response.json()).to.be.an(\"object\");\n});\n\npm.test(\"Verify post ID\", function () {\n    pm.expect(pm.response.json().id).to.eql(1);\n});\n\npm.test(\"Verify user ID\", function () {\n    pm.expect(pm.response.json().userId).to.eql(1);\n});\n\npm.test(\"Verify title\", function () {\n    pm.expect(pm.response.json().title)\n        .to.be.a(\"string\").and.not.empty;\n});\n\npm.test(\"Verify body\", function () {\n    pm.expect(pm.response.json().body)\n        .to.be.a(\"string\").and.not.empty;\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://jsonplaceholder.typicode.com/posts/1",
+              "protocol": "https",
+              "host": [
+                "jsonplaceholder",
+                "typicode",
+                "com"
+              ],
+              "path": [
+                "posts",
+                "1"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Retrieve Single Post",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://jsonplaceholder.typicode.com/posts/1",
+                  "protocol": "https",
+                  "host": [
+                    "jsonplaceholder",
+                    "typicode",
+                    "com"
+                  ],
+                  "path": [
+                    "posts",
+                    "1"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": ":status",
+                  "value": "200"
+                },
+                {
+                  "key": "date",
+                  "value": "Wed, 23 Dec 2026 12:25:04 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "access-control-allow-credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "max-age=43200"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"124-yiKdLzqO5gfBrJFrcdJ8Yq0LGnU\""
+                },
+                {
+                  "key": "expires",
+                  "value": "-1"
+                },
+                {
+                  "key": "pragma",
+                  "value": "no-cache"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin, Accept-Encoding"
+                },
+                {
+                  "key": "x-content-type-options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "x-ratelimit-limit",
+                  "value": "3600000"
+                },
+                {
+                  "key": "x-ratelimit-remaining",
+                  "value": "3599999"
+                },
+                {
+                  "key": "x-ratelimit-reset",
+                  "value": "1790812826"
+                },
+                {
+                  "key": "age",
+                  "value": "14644"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "HIT"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=T09DBD23jxKDiRZ3AILYH4lLhlKsDA8sw7dDWWLw3kCxiuTV73IuGU4l7oVD0sZDYoV22KRKOdVTK06WSTz95XZ8FCW8SGOz8SzGEDF8AiuEWxyI8xqM75lnCuh6P3yVzsDFRf4q0%2FCOSF2UTQrK\"}]}"
+                },
+                {
+                  "key": "content-encoding",
+                  "value": "br"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "a6e758cd8e62aa19-LHE"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"userId\": 1,\n  \"id\": 1,\n  \"title\": \"sunt aut facere repellat provident occaecati excepturi optio reprehenderit\",\n  \"body\": \"quia et suscipit\\nsuscipit recusandae consequuntur expedita et cum\\nreprehenderit molestiae ut ut quas totam\\nnostrum rerum est autem sunt rem eveniet architecto\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Create a post",
+      "item": [
+        {
+          "name": "Create New Post",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  "// 1. Validate status code\npm.test(\"Status code is 201 Created\", function () {\n    pm.response.to.have.status(201);\n});\n\n// 2. Validate response time\npm.test(\"Response time is below 2000ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(2000);\n});\n\n// 3. Validate response structure\npm.test(\"Response is a JSON object\", function () {\n    pm.expect(pm.response.json()).to.be.an(\"object\");\n});\n\n// 4. Validate generated ID\npm.test(\"Verify generated post ID\", function () {\n    pm.expect(pm.response.json().id).to.eql(101);\n});\n\n// 5. Validate title\npm.test(\"Verify post title\", function () {\n    pm.expect(pm.response.json().title)\n        .to.eql(\"API Testing Assignment\");\n});\n\n// 6. Validate body\npm.test(\"Verify post body\", function () {\n    pm.expect(pm.response.json().body)\n        .to.eql(\"Performing API testing using Postman.\");\n});\n\n// 7. Validate user ID\npm.test(\"Verify user ID\", function () {\n    pm.expect(pm.response.json().userId).to.eql(1);\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"title\": \"API Testing Assignment\",\r\n    \"body\": \"Performing API testing using Postman.\",\r\n    \"userId\": 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://jsonplaceholder.typicode.com/posts",
+              "protocol": "https",
+              "host": [
+                "jsonplaceholder",
+                "typicode",
+                "com"
+              ],
+              "path": [
+                "posts"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Replace a post",
+      "item": [
+        {
+          "name": "Update Existing Post",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  "// 1. Validate HTTP status code\npm.test(\"Status code is 200 OK\", function () {\n    pm.response.to.have.status(200);\n});\n\n// 2. Validate response time\npm.test(\"Response time is below 2000ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(2000);\n});\n\n// 3. Validate content type\npm.test(\"Content-Type is application/json\", function () {\n    pm.expect(pm.response.headers.get(\"Content-Type\"))\n        .to.include(\"application/json\");\n});\n\n// 4. Validate response structure\npm.test(\"Response is a JSON object\", function () {\n    pm.expect(pm.response.json()).to.be.an(\"object\");\n});\n\n// 5. Validate required fields\npm.test(\"All required fields are present\", function () {\n    pm.expect(pm.response.json()).to.include.all.keys(\n        \"id\", \"title\", \"body\", \"userId\"\n    );\n});\n\n// 6. Validate post ID\npm.test(\"Post ID remains unchanged\", function () {\n    pm.expect(pm.response.json().id).to.eql(1);\n});\n\n// 7. Validate updated title\npm.test(\"Post title is updated correctly\", function () {\n    pm.expect(pm.response.json().title)\n        .to.eql(\"Updated API Testing Assignment\");\n});\n\n// 8. Validate updated body\npm.test(\"Post body is updated correctly\", function () {\n    pm.expect(pm.response.json().body)\n        .to.eql(\"This post has been updated successfully.\");\n});\n\n// 9. Validate user ID\npm.test(\"User ID remains unchanged\", function () {\n    pm.expect(pm.response.json().userId).to.eql(1);\n});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "strictSSL": true
+          },
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"id\": 1,\n    \"title\": \"Updated API Testing Assignment\",\n    \"body\": \"This post has been updated successfully.\",\n    \"userId\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://jsonplaceholder.typicode.com/posts/1",
+              "protocol": "https",
+              "host": [
+                "jsonplaceholder",
+                "typicode",
+                "com"
+              ],
+              "path": [
+                "posts",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Delete a post",
+      "item": [
+        {
+          "name": "Delete Existing Post",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  "// 1. Validate HTTP status code\npm.test(\"Status code is 200 OK\", function () {\n    pm.response.to.have.status(200);\n});\n\n// 2. Validate response time\npm.test(\"Response time is below 2000ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(2000);\n});\n\n// 3. Validate content type\npm.test(\"Content-Type is application/json\", function () {\n    pm.expect(pm.response.headers.get(\"Content-Type\"))\n        .to.include(\"application/json\");\n});\n\n// 4. Validate response structure\npm.test(\"Response is a JSON object\", function () {\n    pm.expect(pm.response.json()).to.be.an(\"object\");\n});\n\n// 5. Validate empty response\npm.test(\"Deleted post returns empty object\", function () {\n    pm.expect(pm.response.json()).to.deep.equal({});\n});\n\n// 6. Validate absence of post ID\npm.test(\"Response does not contain post ID\", function () {\n    pm.expect(pm.response.json()).to.not.have.property(\"id\");\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://jsonplaceholder.typicode.com/posts/1",
+              "protocol": "https",
+              "host": [
+                "jsonplaceholder",
+                "typicode",
+                "com"
+              ],
+              "path": [
+                "posts",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Negative test",
+      "item": [
+        {
+          "name": "Retrieve Non-Existing Post",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  "// 1. Validate HTTP status code\npm.test(\"Status code is 404 Not Found\", function () {\n    pm.response.to.have.status(404);\n});\n\n// 2. Validate response time\npm.test(\"Response time is below 2000ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(2000);\n});\n\n// 3. Validate content type\npm.test(\"Content-Type is application/json\", function () {\n    pm.expect(pm.response.headers.get(\"Content-Type\"))\n        .to.match(/application\\/json/i);\n});\n\n// 4. Validate JSON response structure\npm.test(\"Response is a valid JSON object\", function () {\n    pm.expect(pm.response.json()).to.be.an(\"object\");\n});\n\n// 5. Validate empty response for non-existing post\npm.test(\"Non-existing post returns an empty object\", function () {\n    pm.expect(pm.response.json()).to.deep.equal({});\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://jsonplaceholder.typicode.com/posts/9999",
+              "protocol": "https",
+              "host": [
+                "jsonplaceholder",
+                "typicode",
+                "com"
+              ],
+              "path": [
+                "posts",
+                "9999"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
